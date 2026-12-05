@@ -29,6 +29,7 @@ const ORDER = [
   ['iva-luz-10-por-ciento-noviembre-diciembre-2026', 'Ayudas e impuestos'],
   ['placas-solares-subvencionadas', 'Ayudas e impuestos'],
   ['bonificacion-ibi-placas-solares-madrid-sevilla-zaragoza', 'Ayudas e impuestos'],
+  ['ayudas-baterias-comunitat-valenciana-ivace-2026', 'Ayudas e impuestos'],
 ];
 
 // Preguntas frecuentes: sección «## Preguntas frecuentes» con «### pregunta» y la respuesta debajo.
@@ -101,6 +102,11 @@ export const blogIndex = () => ({
 
 // Noticias: solo fuentes oficiales, con fecha, enlace al original y resumen con palabras propias
 export const noticias = [
+  {
+    date: '2026-11-30', fuente: 'DOGV nº 10504 e IVACE', url: 'https://www.ivace.es/index.php/es/ayudas/energia/ayudas-ahorro-y-eficiencia-energetica-energias-renovables-y-autoconsumo-solicitud-abierta/60315-ayudas-para-instalaciones-de-almacenamiento-de-energia-electrica-procedente-de-fuentes-de-energia-renovables',
+    title: 'El IVACE convoca ayudas para baterías en instalaciones de autoconsumo de pymes',
+    text: 'El DOGV del 30 de noviembre de 2026 publica la convocatoria del IVACE para añadir baterías a instalaciones de autoconsumo ya legalizadas. Solo pueden pedirla pymes de la Comunitat Valenciana, del 1 de diciembre de 2026 al 13 de enero de 2027. La ayuda va del 15 % al 25 % según la capacidad, con hasta 10 puntos más en municipios pequeños y un máximo de 50.000 euros por proyecto.',
+  },
   {
     date: '2026-11-13', fuente: 'Agencia Tributaria: medidas del Real Decreto-ley 25/2026 en el IVA', url: 'https://sede.agenciatributaria.gob.es/Sede/iva/novedades-iva/novedades-normativa-2026/medidas-tributarias-real-decreto-ley-2026_.html',
     title: 'La rebaja del IVA de la luz al 10 % dependía del IPC de la electricidad',

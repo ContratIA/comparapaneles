@@ -201,7 +201,7 @@ ${solarImage(photo, '(max-width: 680px) 46vw, (max-width: 1100px) 23vw, 240px')}
 ${[1, 2, 3, 4].map((i) => card(articles[i])).join('')}
 </div>
 <p class="cap">Imagen ilustrativa.</p>
-<p class="more-l">Ayudas recientes: <a href="/blog/iva-luz-10-por-ciento-noviembre-diciembre-2026/">IVA de la luz al 10 %</a> · <a href="/blog/ayudas-placas-solares-pais-vasco-eguzki-hotz-2026/">País Vasco (Eguzki Hotz)</a> · <a href="/blog/ayudas-placas-solares-andalucia-2026-convocatoria-inea/">Andalucía</a> · <a href="/blog/ayudas-placas-solares-castilla-la-mancha-comunidades-propietarios-2026/">Castilla-La Mancha</a> · <a href="/blog/deducciones-autonomicas-placas-solares-irpf-valencia-murcia-baleares/">Deducciones autonómicas</a> · <a href="/subvenciones-placas-solares/">todas las subvenciones</a></p>
+<p class="more-l">Ayudas recientes: <a href="/blog/ayudas-baterias-comunitat-valenciana-ivace-2026/">Baterías IVACE (pymes)</a> · <a href="/blog/iva-luz-10-por-ciento-noviembre-diciembre-2026/">IVA de la luz al 10 %</a> · <a href="/blog/ayudas-placas-solares-pais-vasco-eguzki-hotz-2026/">País Vasco (Eguzki Hotz)</a> · <a href="/blog/ayudas-placas-solares-andalucia-2026-convocatoria-inea/">Andalucía</a> · <a href="/blog/ayudas-placas-solares-castilla-la-mancha-comunidades-propietarios-2026/">Castilla-La Mancha</a> · <a href="/blog/deducciones-autonomicas-placas-solares-irpf-valencia-murcia-baleares/">Deducciones autonómicas</a> · <a href="/subvenciones-placas-solares/">todas las subvenciones</a></p>
 <p class="more-l"><a href="/blog/">Ver los ${articles.length} artículos</a></p>
 </div></section>
 
