@@ -2,8 +2,8 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/deduccion-irpf-placas-solares",
-      "destination": "/blog/deduccion-irpf-placas-solares-2026",
+      "source": "/deduccion-irpf-placas-solares/",
+      "destination": "/blog/deduccion-irpf-placas-solares-2026/",
       "permanent": true
     }
   ],

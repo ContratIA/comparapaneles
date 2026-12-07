@@ -65,7 +65,7 @@ out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 out('vercel.json', JSON.stringify({
   trailingSlash: true,
   redirects: [
-    { source: '/deduccion-irpf-placas-solares', destination: '/blog/deduccion-irpf-placas-solares-2026', permanent: true },
+    { source: '/deduccion-irpf-placas-solares/', destination: '/blog/deduccion-irpf-placas-solares-2026/', permanent: true },
   ],
   headers: [
     { source: '/(.*)', headers: [
