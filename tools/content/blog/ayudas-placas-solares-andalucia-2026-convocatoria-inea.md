@@ -59,7 +59,7 @@ Cada comunidad tiene sus propias convocatorias y no todas están abiertas. El Pa
 1. Mira en la Agencia Andaluza de la Energía si tu tipo de actuación sigue abierto.
 2. Si lo está, no firmes ni empieces la obra sin leer los requisitos de la Orden de 24 de abril de 2025.
 3. Pide al instalador por escrito qué ayuda se pide, con qué convocatoria y quién presenta la solicitud.
-4. Combina con lo que ya existe sin convocatoria: la [deducción del IRPF](/deduccion-irpf-placas-solares/) y las [bonificaciones del IBI y el ICIO](/blog/bonificacion-ibi-icio-placas-solares/) de tu ayuntamiento.
+4. Combina con lo que ya existe sin convocatoria: la [deducción del IRPF](/blog/deduccion-irpf-placas-solares-2026/) y las [bonificaciones del IBI y el ICIO](/blog/bonificacion-ibi-icio-placas-solares/) de tu ayuntamiento.
 
 ## Preguntas frecuentes
 

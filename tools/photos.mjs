@@ -28,14 +28,14 @@ export const articlePhotos = {
 
 export const solarHomePhotos = {
   hero: { id: 12284244, author: 'Robert So', page: P + 'palm-trees-around-house-12284244/', use: 'Portada: cabecera', alt: 'Chalet con paneles solares en el tejado y un jardín de palmeras', widths: [640, 1280, 1920], ratio: 1.5 },
-  strip: { id: 'gqpuuF3a2tY', source: 'Unsplash', author: 'Watt A Lot', page: 'https://unsplash.com/photos/a-house-with-solar-panels-gqpuuF3a2tY', use: 'Portada: franja Dato oficial', alt: 'Casa con placas solares sobre un tejado de teja y jardín bajo un cielo azul', widths: [640, 1280, 1920], ratio: 2.5 },
+  strip: { id: 'gqpuuF3a2tY', file: 'gqpuuF3a2tY-dato-oficial', source: 'Unsplash', author: 'Watt A Lot', page: 'https://unsplash.com/photos/a-house-with-solar-panels-gqpuuF3a2tY', use: 'Portada: sección Dato oficial', alt: 'Casa con placas solares sobre un tejado de teja y jardín bajo un cielo azul', widths: [640, 1280], ratio: 1.5 },
   pool: { id: 36777963, author: 'Curtis Adams', page: P + 'modern-suburban-house-with-solar-panels-36777963/', use: 'Portada: ayudas y galería', alt: 'Chalet blanco con placas solares, palmeras y piscina', caption: 'Chalet con jardín y piscina.', widths: [320, 640, 1000], ratio: 1.5 },
   tile: { id: 'Ja8t8nJN2I4', source: 'Unsplash', author: 'Watt A Lot', page: 'https://unsplash.com/photos/Ja8t8nJN2I4', use: 'Portada: galería', alt: 'Casa de fachada clara con placas solares sobre un tejado de teja oscura', caption: 'Placas sobre teja oscura.', widths: [320, 640], ratio: 1.5 },
   hillside: { id: 12243093, author: 'Robert So', page: P + 'a-house-with-solar-panel-on-the-roof-12243093/', use: 'Portada: galería', alt: 'Vivienda con placas sobre teja de barro y buganvillas, con una ladera al fondo', caption: 'Teja de barro y buganvillas.', widths: [320, 640], ratio: 1.5 },
   waterfront: { id: 13121990, author: 'Robert So', page: P + 'waterfront-houses-along-the-shore-13121990/', use: 'Portada: galería', alt: 'Casa con placas solares y palmeras a orillas del agua', caption: 'Vivienda junto al agua.', widths: [320, 640], ratio: 1.5 },
 };
 
-export const photoUrl = (photo, width) => `/assets/img/${photo.id}-${width}.webp`;
+export const photoUrl = (photo, width) => `/assets/img/${photo.file || photo.id}-${width}.webp`;
 export const photoSrcset = (photo) => photo.widths.map((width) => `${photoUrl(photo, width)} ${width}w`).join(', ');
 
 export const homePhotos = [

@@ -64,6 +64,10 @@ if (ADSENSE) out('ads.txt', `google.com, ${ADSENSE.replace('ca-','')}, DIRECT, f
 out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 out('vercel.json', JSON.stringify({
   trailingSlash: true,
+  redirects: [
+    { source: '/deduccion-irpf-placas-solares', destination: '/blog/deduccion-irpf-placas-solares-2026/', permanent: true },
+    { source: '/blog/deduccion-irpf-placas-solares-2026/', destination: '/blog/deduccion-irpf-placas-solares-2026/', permanent: true },
+  ],
   headers: [
     { source: '/(.*)', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

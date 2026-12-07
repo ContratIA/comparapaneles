@@ -13,7 +13,7 @@ const NAV = [
   ['/calculadora-ahorro-placas-solares/', 'Calculadora'],
   ['/comparador-presupuestos-placas-solares/', 'Comparador'],
   ['/subvenciones-placas-solares/', 'Ayudas'],
-  ['/deduccion-irpf-placas-solares/', 'IRPF'],
+  ['/blog/deduccion-irpf-placas-solares-2026/', 'IRPF'],
   ['/blog/', 'Blog'],
   ['/noticias/', 'Noticias'],
 ];
@@ -72,7 +72,7 @@ export function page({ url, title, desc, h1, body = '', after = '', kind = 'plai
     : '';
   const inner = kind === 'home'
     ? home
-    : `<main id="contenido"><header class="phead${wide ? ' wide' : ''}"><div class="wrap">${crumbHtml}<h1>${h1}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}${kind === 'article' && !noMeta ? `<p class="meta">Publicado el ${dateEs(date)} · Revisado el ${dateEs(updated)}</p>` : ''}</div></header>${wide ? body : `<div class="pbody">${kind === 'article' || /subvenciones|deduccion|calculadora/.test(url) ? adSlot('top') : ''}<article class="prose">${body}</article>${after}</div>`}</main>`;
+    : `<main id="contenido"><header class="phead${wide ? ' wide' : ''}"><div class="wrap">${crumbHtml}<h1>${h1}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}${kind === 'article' && !noMeta ? `<p class="meta">Publicado el ${dateEs(date)} · Última revisión: <time datetime="${updated}">${dateEs(updated)}</time></p>` : ''}</div></header>${wide ? body : `<div class="pbody">${kind === 'article' || /subvenciones|deduccion|calculadora/.test(url) ? adSlot('top') : ''}<article class="prose">${body}</article>${after}</div>`}</main>`;
   const js = [`/assets/${assets.app}`, ...scripts.map((s) => `/assets/${assets[s]}`)];
 
   return `<!doctype html>
@@ -126,7 +126,7 @@ ${inner}
 <li><a href="/calculadora-ahorro-placas-solares/">Calculadora de ahorro</a></li>
 <li><a href="/comparador-presupuestos-placas-solares/">Comparador de presupuestos</a></li>
 <li><a href="/subvenciones-placas-solares/">Subvenciones y ayudas</a></li>
-<li><a href="/deduccion-irpf-placas-solares/">Deducción en el IRPF</a></li>
+<li><a href="/blog/deduccion-irpf-placas-solares-2026/">Deducción en el IRPF</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/noticias/">Noticias</a></li></ul></div>
 <div class="fc"><p class="fh">Sobre el sitio</p><ul>

@@ -29,7 +29,7 @@ ${field('yld', 'Producción anual por kWp (kWh)', 'step="50" value="1500"', `Dep
 ${field('comp', 'Valor de los excedentes (€/kWh)', 'step="0.01" value="0.06"', 'Pon 0 si no vierte excedentes o no tienes compensación. Pregunta el precio a tu comercializadora.')}
 ${field('cost', 'Coste total de la instalación (€, IVA incluido)', 'step="100" value="5000"', 'Usa el importe de tu presupuesto real.')}
 ${field('sub', 'Subvenciones directas recibidas (€)', 'step="100" value="0"', 'Se restan de la base de la deducción.')}
-<div class="cf"><label for="irpf">Deducción del IRPF que te corresponde</label><select id="irpf"><option value="0">Ninguna</option><option value="10">10 % por instalar autoconsumo en 2026</option><option value="20">20 % por instalar autoconsumo en 2026 (vivienda en edificio residencial)</option><option value="40">40 % por eficiencia energética (con certificados)</option></select><small>El 10 % y el 20 % tienen base máxima de 5.000 € y solo valen si la instalación se hace y se paga en 2026. El 40 % tiene base máxima de 7.500 € y exige certificados de antes y después. <a href="/deduccion-irpf-placas-solares/">Ver requisitos</a>.</small></div>
+<div class="cf"><label for="irpf">Deducción del IRPF que te corresponde</label><select id="irpf"><option value="0">Ninguna</option><option value="10">10 % por instalar autoconsumo en 2026</option><option value="20">20 % por instalar autoconsumo en 2026 (vivienda en edificio residencial)</option><option value="40">40 % por eficiencia energética (con certificados)</option></select><small>El 10 % y el 20 % tienen base máxima de 5.000 € y solo valen si la instalación se hace y se paga en 2026. El 40 % tiene base máxima de 7.500 € y exige certificados de antes y después. <a href="/blog/deduccion-irpf-placas-solares-2026/">Ver requisitos</a>.</small></div>
 </div>
 <div class="cres" aria-live="polite">
 <h3>Resultado estimado</h3>
@@ -50,7 +50,9 @@ ${heading ? '<p class="cnote">Cada paso del cálculo está explicado en <a href=
 </section>`;
 
 export const calcExplain = `<div class="pbody"><div class="prose">
-<h2 id="como-se-calcula">Cómo se calcula</h2>
+<h2 id="como-se-calcula">Cómo calculamos</h2>
+<p>La calculadora hace siete operaciones sencillas, siempre en este orden. Puedes repetirlas a mano con los datos de tu factura.</p>
+<h3 id="formula">Fórmula</h3>
 <ol>
 <li><strong>Producción anual</strong> = potencia (kWp) × producción por kWp.</li>
 <li><strong>Autoconsumo</strong> = producción × porcentaje que consumes en casa, sin superar tu consumo anual.</li>
@@ -60,6 +62,34 @@ export const calcExplain = `<div class="pbody"><div class="prose">
 <li><strong>Amortización</strong>: años hasta que el ahorro acumulado cubre (coste − subvenciones − deducción). Cada año se produce un 0,5 % menos que el anterior. Es un supuesto habitual: comprueba la garantía de rendimiento del fabricante.</li>
 <li><strong>Balance a 25 años</strong> = ahorro acumulado en 25 años − inversión neta.</li>
 </ol>
+<h3 id="supuestos">Supuestos</h3>
+<ul>
+<li><strong>Producción por kWp</strong>: el valor inicial es un ejemplo. Sustitúyelo por el de tu ciudad (ver la fuente más abajo).</li>
+<li><strong>Autoconsumo</strong>: 40 % por defecto. Sube si consumes mucho de día o tienes batería; baja si la casa está vacía durante las horas de sol.</li>
+<li><strong>Excedentes</strong>: se valoran al precio que fijes, como en la compensación simplificada. La compensación nunca puede superar el coste de la energía de tu factura de ese mes, algo que la calculadora no modela.</li>
+<li><strong>Pérdida de rendimiento</strong>: 0,5 % al año. <strong>Horizonte</strong>: 25 años.</li>
+<li><strong>Precios constantes</strong>: el precio del kWh y de los excedentes no cambia durante los 25 años.</li>
+</ul>
+<h3 id="fuente-produccion">De dónde sale la producción</h3>
+<p>La producción por kWp procede de <a href="${PVGIS}" rel="noopener">PVGIS</a>, la herramienta del Centro Común de Investigación (JRC) de la Comisión Europea. Los ejemplos de esta página usan un sistema fijo de 1 kWp de silicio cristalino, con 14 % de pérdidas, 35° de inclinación, orientación sur y la base de radiación PVGIS-SARAH3 (años 2005 a 2023). Tienes la cifra de las 50 capitales en <a href="/blog/produccion-solar-por-provincia-capitales/">producción solar por provincia</a>.</p>
+<h3 id="limitaciones">Limitaciones</h3>
+<ul>
+<li>No tiene en cuenta sombras, la inclinación ni la orientación reales de tu tejado. Para eso, consulta PVGIS con tu dirección exacta.</li>
+<li>Trabaja con totales anuales: no cruza hora a hora tu consumo con la producción, que es lo que determina de verdad el porcentaje de autoconsumo.</li>
+<li>No incluye mantenimiento, la sustitución del inversor, seguros ni la financiación.</li>
+<li>No sabe qué tarifa tienes: el precio del kWh debe ser el que pagas por la energía, sin el término de potencia.</li>
+</ul>
+<h3 id="ejemplos">Tres ejemplos resueltos</h3>
+<p>Misma vivienda en tres ciudades: 3 kWp, consumo de 3.500 kWh al año, 40 % de autoconsumo, energía a 0,15 €/kWh y excedentes a 0,06 €/kWh. Estos precios son supuestos de ejemplo; la producción por kWp es la que da PVGIS para cada capital con los parámetros indicados arriba (consulta del 7 de diciembre de 2026).</p>
+<div class="tablewrap"><table><thead><tr><th>Ciudad</th><th>kWh por kWp (PVGIS)</th><th>Producción anual</th><th>Autoconsumo</th><th>Excedente</th><th>Ahorro del primer año</th></tr></thead><tbody>
+<tr><td>Madrid</td><td class="num">1.619,37</td><td class="num">4.858 kWh</td><td class="num">1.943 kWh</td><td class="num">2.915 kWh</td><td class="num">466 €</td></tr>
+<tr><td>Sevilla</td><td class="num">1.671,73</td><td class="num">5.015 kWh</td><td class="num">2.006 kWh</td><td class="num">3.009 kWh</td><td class="num">481 €</td></tr>
+<tr><td>Bilbao</td><td class="num">1.170,05</td><td class="num">3.510 kWh</td><td class="num">1.404 kWh</td><td class="num">2.106 kWh</td><td class="num">337 €</td></tr>
+</tbody></table></div>
+<p><strong>Madrid, paso a paso.</strong> Producción: 3 × 1.619,37 = 4.858,11 kWh. Autoconsumo: 4.858,11 × 0,40 = 1.943,24 kWh, por debajo de los 3.500 kWh de consumo. Excedente: 4.858,11 − 1.943,24 = 2.914,87 kWh. Ahorro: 1.943,24 × 0,15 + 2.914,87 × 0,06 = 291,49 + 174,89 = 466,38 €.</p>
+<p><strong>Sevilla.</strong> 3 × 1.671,73 = 5.015,19 kWh. Autoconsumo 2.006,08 kWh y excedente 3.009,11 kWh. Ahorro: 300,91 + 180,55 = 481,46 €.</p>
+<p><strong>Bilbao.</strong> 3 × 1.170,05 = 3.510,15 kWh. Autoconsumo 1.404,06 kWh y excedente 2.106,09 kWh. Ahorro: 1.404,06 × 0,15 + 2.106,09 × 0,06 = 336,97 €, un 28 % menos que en Madrid con la misma instalación.</p>
+<p>No incluimos la amortización porque depende del precio de tu presupuesto. Introdúcelo arriba y la calculadora la obtiene con el resto de supuestos.</p>
 <div class="box"><p>La calculadora resta la deducción del IRPF de golpe al principio. En la práctica llega con la declaración de la renta y solo cuenta la base de un ejercicio. El precio de la electricidad, tus hábitos y el estado del tejado cambian el resultado: úsala para comparar escenarios, no como promesa de ahorro. Antes de contratar, <a href="/blog/errores-al-comparar-presupuestos-placas-solares/">compara varios presupuestos</a> con nuestro <a href="/comparador-presupuestos-placas-solares/">comparador de presupuestos</a>.</p></div>
 </div></div>`;
 
@@ -90,8 +120,12 @@ export const home = () => `<main id="contenido">
 <p class="form-n">Ejemplo con 1.500 kWh por kWp, 40 % de autoconsumo y excedentes a 0,06 €/kWh. Los datos no salen de tu navegador.</p>
 </div></div></div></section>
 
-<div class="strip">${solarImage(strip, '100vw')}<div class="strip-ov"></div>${illustration}
-<div class="strip-in"><div class="wrap"><div><div class="strip-k">Dato oficial</div><p class="strip-t">Instalar autoconsumo en 2026 permite deducir en el IRPF el 10 % o el 20 % de lo pagado.</p></div><div class="strip-b"><b>10 % o 20 %</b><span>base máxima 5.000 €</span></div></div></div></div>
+<section class="strip" aria-labelledby="official-data">
+<div class="wrap strip-in">
+<div><h2 class="strip-k" id="official-data">Dato oficial</h2><p class="strip-t">Instalar autoconsumo en 2026 permite deducir en el IRPF el 10 % o el 20 % de lo pagado.</p>
+<div class="strip-b"><b>10 % o 20 %</b><span>base máxima 5.000 €</span></div></div>
+<figure class="strip-photo">${solarImage(strip, '(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 500px')}<figcaption class="cap-on">Imagen ilustrativa</figcaption></figure>
+</div></section>
 
 <div class="tbar"><div class="wrap"><ul>
 <li><span><strong>Gratis</strong> y sin registro</span></li>
@@ -142,7 +176,7 @@ ${solarImage(photo, '(max-width: 680px) 46vw, (max-width: 1100px) 23vw, 240px')}
 <tr><td>Instalar autoconsumo en una vivienda de un edificio residencial (2026)</td><td class="num">20 %</td><td class="num">5.000 €</td><td>Lo mismo.</td></tr>
 <tr><td>Eficiencia energética: consumo de energía primaria no renovable</td><td class="num">40 %</td><td class="num">7.500 €</td><td>Certificados de antes y después que acrediten una mejora del 30 % o calificación A o B.</td></tr>
 </tbody></table></div>
-<p><a href="/deduccion-irpf-placas-solares/">Requisitos, plazos y fuentes</a></p>
+<p><a href="/blog/deduccion-irpf-placas-solares-2026/">Requisitos, plazos y fuentes</a></p>
 </div>
 <div class="sp" role="tabpanel" id="p-muni" aria-labelledby="tab-muni">
 <p>Algunos ayuntamientos bonifican el Impuesto sobre Bienes Inmuebles (IBI) y el Impuesto sobre Construcciones, Instalaciones y Obras (ICIO) a quien instala placas. El porcentaje, la duración y los requisitos los fija cada ordenanza fiscal, así que cambian de un municipio a otro y algunos no ofrecen nada.</p>

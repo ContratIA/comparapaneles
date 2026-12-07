@@ -12,58 +12,6 @@ const SRC_IRPF = `<h2>Fuentes</h2><ul class="src">
 
 export const pages = [];
 
-/* ---------- IRPF ---------- */
-const irpfFaq = [
-  ['¿Cuánto puedo deducir en el IRPF por instalar placas solares en 2026?', 'La deducción nueva por instalar autoconsumo renovable es del 10 % de lo pagado, o del 20 % si eres propietario de una vivienda en un edificio de uso predominantemente residencial, con una base máxima de 5.000 euros. Eso deja un máximo de 500 o 1.000 euros.'],
-  ['¿Hasta cuándo hay que hacer la instalación?', 'La instalación debe realizarse y terminarse en 2026, y las cantidades tienen que pagarse entre el 1 de enero y el 31 de diciembre de 2026. La deducción se aplica en el periodo en el que finaliza la instalación.'],
-  ['¿Puedo aplicar la deducción por eficiencia energética y la nueva a la vez?', 'No para la misma instalación en el mismo inmueble: son incompatibles. La deducción por eficiencia energética exige además certificados de antes y después de las obras.'],
-  ['¿Puedo pagar en efectivo?', 'No. Para deducir hay que pagar con tarjeta, transferencia, cheque nominativo o ingreso en cuenta. El efectivo queda excluido.'],
-];
-pages.push({
-  url: '/deduccion-irpf-placas-solares/', kind: 'article', date: '2026-10-30', faq: irpfFaq,
-  title: 'Deducción IRPF placas solares 2026: cuánto devuelve Hacienda',
-  desc: 'Deducción del IRPF por placas solares en 2026: 10 % o 20 % sobre un máximo de 5.000 €. Requisitos, plazo hasta el 31 de diciembre y fuentes de la Agencia Tributaria.',
-  h1: 'Deducción en el IRPF por placas solares: requisitos y límites',
-  lede: 'Resumen de las dos deducciones que pueden aplicarse a una instalación de autoconsumo, con fuentes oficiales.',
-  body: `<p class="lead">Desde marzo de 2026 existe una deducción en el IRPF pensada específicamente para quien instala autoconsumo renovable. Convive con la deducción por obras de eficiencia energética, más antigua y con otros requisitos. Aquí tienes las dos en una página. El análisis completo, con ejemplos, está en <a href="/blog/deduccion-irpf-placas-solares-2026/">Deducción en el IRPF por instalar placas solares en 2026</a>.</p>
-<div class="box ok"><p><strong>Resumen.</strong> Instalación hecha, terminada y pagada en 2026: deducción del <strong>10 %</strong> (o <strong>20 %</strong> si tu vivienda está en un edificio de uso predominantemente residencial), sobre una base máxima de <strong>5.000 euros</strong>. Como máximo, 500 o 1.000 euros.</p></div>
-<nav class="toc" aria-label="Contenido"><strong>En esta página</strong><ol><li><a href="#nueva">La deducción por instalar autoconsumo</a></li><li><a href="#eficiencia">La deducción por eficiencia energética</a></li><li><a href="#elegir">Cuál aplicar</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ol></nav>
-<h2 id="nueva">La deducción por instalar autoconsumo (2026)</h2>
-<p>La creó el Real Decreto-ley 7/2026, de 20 de marzo. Según la Agencia Tributaria, solo se aplica si la instalación se realiza y finaliza en 2026 y las cantidades se pagan también en 2026.</p>
-<div class="tablewrap"><table>
-<thead><tr><th>Modalidad</th><th>Porcentaje</th><th>Base máxima anual</th><th>Máximo deducible</th></tr></thead>
-<tbody>
-<tr><td>Instalación en un inmueble de tu propiedad</td><td class="num">10 %</td><td class="num">5.000 €</td><td class="num">500 €</td></tr>
-<tr><td>Vivienda tuya en un edificio de uso predominantemente residencial</td><td class="num">20 %</td><td class="num">5.000 €</td><td class="num">1.000 €</td></tr>
-</tbody></table></div>
-<ul>
-<li>La base incluye equipos, materiales, gastos de instalación y obras necesarias. Puede incluir sistemas de almacenamiento.</li>
-<li>Se resta de la base cualquier subvención pública que hayas recibido o vayas a recibir.</li>
-<li>El pago debe hacerse con tarjeta, transferencia, cheque nominativo o ingreso en cuenta, no en efectivo.</li>
-<li>Hace falta contar con todos los permisos vigentes y con el Certificado de Instalaciones Eléctricas.</li>
-<li>No se aplica si el sistema está afecto a una actividad económica.</li>
-<li>Es incompatible con la deducción por eficiencia energética para la misma instalación en el mismo inmueble.</li>
-</ul>
-<h2 id="eficiencia">La deducción por eficiencia energética</h2>
-<p>Existe desde 2021 y la Agencia Tributaria ha ampliado sus plazos. No es específica de las placas solares: depende de que los certificados de eficiencia energética de antes y después de la obra acrediten la mejora exigida.</p>
-<div class="tablewrap"><table>
-<thead><tr><th>Deducción</th><th>Porcentaje</th><th>Base máxima</th><th>Mejora que hay que acreditar</th></tr></thead>
-<tbody>
-<tr><td>Reducción de la demanda de calefacción y refrigeración</td><td class="num">20 %</td><td class="num">5.000 € al año</td><td>Reducir al menos un 7 % la suma de los indicadores de demanda.</td></tr>
-<tr><td>Reducción del consumo de energía primaria no renovable</td><td class="num">40 %</td><td class="num">7.500 € al año</td><td>Reducir al menos un 30 % ese indicador, o alcanzar calificación energética A o B.</td></tr>
-<tr><td>Rehabilitación energética de edificios residenciales</td><td class="num">60 %</td><td class="num">5.000 € al año (15.000 € acumulados)</td><td>La misma que la anterior, sobre el certificado del edificio.</td></tr>
-</tbody></table></div>
-<p>Plazos según la Agencia Tributaria: las obras de las deducciones del 20 % y del 40 % pueden realizarse hasta el <strong>31 de diciembre de 2026</strong> (con el certificado posterior expedido antes del 1 de enero de 2027). En edificios residenciales, la del 60 % admite pagos hasta el 31 de diciembre de 2027.</p>
-<h2 id="elegir">Cuál aplicar</h2>
-<p>Para una instalación fotovoltaica en una vivienda, la deducción nueva es más sencilla: no pide certificados de eficiencia energética, solo la documentación de la instalación y el pago por medios bancarios. La de eficiencia energética puede dar más euros (hasta 3.000 al año con el 40 % sobre 7.500 de base) pero exige acreditar la mejora con certificados y no está garantizada. Como no se pueden combinar para la misma instalación, si dudas, pide a un técnico que te diga si tu vivienda alcanzaría el umbral y compara con la calculadora.</p>
-<p>Prueba los escenarios en la <a href="/calculadora-ahorro-placas-solares/">calculadora</a>, que te deja elegir cada deducción.</p>
-<h2 id="preguntas">Preguntas frecuentes</h2>
-${irpfFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}
-<p class="src">Esta página es informativa y no sustituye el asesoramiento de un profesional. Revisada el ${DATE_ES}. Los plazos se han prorrogado varias veces: confirma siempre el vigente en la Agencia Tributaria antes de contratar.</p>
-${SRC_IRPF}`,
-  crumbs: [['Subvenciones', '/subvenciones-placas-solares/']],
-});
-
 /* ---------- SUBVENCIONES ---------- */
 const subFaq = [
   ['¿Hay subvenciones para placas solares en 2026?', 'No hemos encontrado ninguna ayuda estatal directa abierta para viviendas. Sí existen la deducción del IRPF del 10 % o el 20 %, las bonificaciones del IBI y el ICIO de muchos ayuntamientos y convocatorias autonómicas: País Vasco (Eguzki Hotz), Andalucía (con suspensión parcial) y Castilla-La Mancha para comunidades de propietarios.'],
@@ -84,7 +32,7 @@ pages.push({
 <div class="tablewrap"><table>
 <thead><tr><th>Ayuda</th><th>Para quién</th><th>Estado</th><th>Qué hay que saber</th></tr></thead>
 <tbody>
-<tr><td><a href="/deduccion-irpf-placas-solares/">Deducción del IRPF (estatal)</a></td><td>Propietarios de vivienda o inmueble</td><td>Vigente en 2026</td><td>10 % o 20 % sobre un máximo de 5.000 €. La instalación debe terminarse y pagarse antes del 31 de diciembre de 2026.</td></tr>
+<tr><td><a href="/blog/deduccion-irpf-placas-solares-2026/">Deducción del IRPF (estatal)</a></td><td>Propietarios de vivienda o inmueble</td><td>Vigente en 2026</td><td>10 % o 20 % sobre un máximo de 5.000 €. La instalación debe terminarse y pagarse antes del 31 de diciembre de 2026.</td></tr>
 <tr><td><a href="/blog/bonificacion-ibi-icio-placas-solares/">IBI e ICIO (municipal)</a></td><td>Según la ordenanza de cada ayuntamiento</td><td>Depende del municipio</td><td>Hasta el 50 % del IBI y el 95 % del ICIO si el ayuntamiento lo aprueba. Ver <a href="/blog/bonificacion-ibi-placas-solares-madrid-sevilla-zaragoza/">Madrid, Sevilla y Zaragoza</a>.</td></tr>
 <tr><td><a href="/blog/ayudas-placas-solares-pais-vasco-eguzki-hotz-2026/">País Vasco: Eguzki Hotz</a></td><td>Viviendas y comunidades</td><td>Abierta desde el 5 de noviembre de 2026</td><td>600 €/kWp individual. Por orden de llegada, como máximo hasta el 29 de septiembre de 2028.</td></tr>
 <tr><td><a href="/blog/ayudas-placas-solares-andalucia-2026-convocatoria-inea/">Andalucía: Agencia Andaluza de la Energía</a></td><td>Particulares, comunidades y empresas</td><td>Abierta con suspensión parcial desde el 29 de octubre de 2026</td><td>Parte de las partidas agotó el crédito. Comprueba tu tipo de actuación en el portal de la Agencia.</td></tr>
@@ -110,7 +58,7 @@ pages.push({
 </tbody></table></div>
 <p>Como referencia de lo que suele pedir una convocatoria autonómica, la de Baleares (ya cerrada) exigía la solicitud y una memoria técnica en modelo normalizado, el NIF y, para ayudas de más de 3.000 euros, estar al corriente con Hacienda y la Seguridad Social, todo por vía telemática con certificado digital, DNI electrónico o Cl@ve (<a href="https://www.caib.es/seucaib/es/tramites/tramite/6497852" rel="noopener">sede del Govern</a>). Si una empresa te ofrece «gestionar la subvención», pídele que te diga cuál de estas es y que te enseñe el justificante de la solicitud.</p>
 <h2>1. Deducción en el IRPF (estatal)</h2>
-<p>Es la ayuda con información oficial más clara. Se aplica en la declaración de la renta y no se cobra por adelantado. Para instalaciones terminadas y pagadas en 2026, la deducción es del 10 % de lo pagado (20 % si eres propietario de una vivienda en un edificio de uso predominantemente residencial), con una base máxima de 5.000 euros. También existe la deducción por obras de eficiencia energética, que exige certificados. Detalle, plazos y fuentes en <a href="/deduccion-irpf-placas-solares/">Deducción en el IRPF por placas solares</a>. Algunas comunidades añaden su propia deducción: mira las de <a href="/blog/deducciones-autonomicas-placas-solares-irpf-valencia-murcia-baleares/">Valencia, Murcia y Baleares</a>.</p>
+<p>Es la ayuda con información oficial más clara. Se aplica en la declaración de la renta y no se cobra por adelantado. Para instalaciones terminadas y pagadas en 2026, la deducción es del 10 % de lo pagado (20 % si eres propietario de una vivienda en un edificio de uso predominantemente residencial), con una base máxima de 5.000 euros. También existe la deducción por obras de eficiencia energética, que exige certificados. Detalle, plazos y fuentes en <a href="/blog/deduccion-irpf-placas-solares-2026/">Deducción en el IRPF por placas solares</a>. Algunas comunidades añaden su propia deducción: mira las de <a href="/blog/deducciones-autonomicas-placas-solares-irpf-valencia-murcia-baleares/">Valencia, Murcia y Baleares</a>.</p>
 <h2>2. Bonificaciones municipales (IBI e ICIO)</h2>
 <p>La ley permite que los ayuntamientos bonifiquen hasta el 50 % del IBI y hasta el 95 % del ICIO a quien instala placas solares, pero no les obliga. El porcentaje, la duración y los requisitos los fija cada ordenanza fiscal, así que cambian de un municipio a otro y algunos no ofrecen ninguna. Lo explicamos en <a href="/blog/bonificacion-ibi-icio-placas-solares/">Bonificación del IBI y del ICIO por instalar placas solares</a>.</p>
 <h2>3. Ayudas directas de comunidades autónomas y ayuntamientos</h2>
@@ -153,24 +101,37 @@ ${SRC_IRPF}`,
 const TITULAR = 'Eloy Muros Roncero', NIF = '33512347J', DOMICILIO = 'Calle Cerro Blanco, 10, piso 02, puerta A, 28026 Madrid (España)';
 pages.push({
   url: '/sobre-nosotros/', kind: 'plain', title: 'Sobre ComparaPaneles: criterios editoriales | ComparaPaneles',
-  desc: 'Qué es ComparaPaneles, cómo elaboramos el contenido, cómo se financia el sitio y cómo corregimos errores.', h1: 'Sobre ComparaPaneles',
-  body: `<p class="lead">ComparaPaneles es un sitio informativo sobre autoconsumo solar en España.</p>
-<h2>Qué hacemos y qué no</h2>
+  desc: 'Quién está detrás de ComparaPaneles, por qué existe, cómo elaboramos y revisamos el contenido, qué fuentes oficiales usamos y cómo se financia el sitio.', h1: 'Sobre ComparaPaneles',
+  body: `<p class="lead">ComparaPaneles es un sitio informativo sobre autoconsumo solar en España. Lo edita Eloy Muros Roncero desde Madrid.</p>
+<h2 id="por-que">Por qué existe esta web</h2>
+<p>Quien se plantea poner placas solares en casa suele encontrarse con dos problemas. El primero, que los presupuestos no son fáciles de comparar: cada empresa presenta la potencia, la producción estimada, las baterías y el ahorro a su manera, y a menudo sin explicar de dónde salen las cifras. El segundo, que la información sobre ayudas y deducciones cambia con frecuencia y está repartida entre el BOE, los boletines autonómicos, la Agencia Tributaria y cada ayuntamiento.</p>
+<p>ComparaPaneles nace para ordenar esa información y poner las cuentas a la vista. La idea es sencilla: que puedas calcular con tus propios datos si una instalación te compensa, entender qué ayudas existen de verdad y llegar a la conversación con un instalador sabiendo qué preguntar.</p>
+<h2 id="que-hacemos">Qué hacemos y qué no</h2>
 <p>Explicamos cómo funcionan las placas solares, cómo calcular si te compensan y cómo comparar presupuestos. <strong>No vendemos ni instalamos placas solares, no intermediamos presupuestos y no recomendamos instaladores concretos.</strong></p>
-<h2>Cómo elaboramos el contenido</h2>
+<p><strong>La web no cobra a instaladores ni a empresas del sector</strong>: no hay comisiones por contacto, ni artículos patrocinados, ni posiciones pagadas en ninguna comparativa. Ninguna empresa revisa o aprueba el contenido antes de publicarse.</p>
+<h2 id="como-elaboramos">Cómo elaboramos el contenido</h2>
 <ul>
-<li>Los datos legales y fiscales se contrastan con fuentes oficiales (BOE, Agencia Tributaria, Ministerio para la Transición Ecológica) y se enlazan al final de cada página.</li>
-<li>Los datos de producción solar salen de PVGIS, la herramienta de la Comisión Europea, con los parámetros indicados en cada artículo.</li>
-<li>Cuando un dato depende de tu comunidad autónoma, tu ayuntamiento o tu comercializadora, lo decimos en lugar de inventar una cifra.</li>
-<li>Los ejemplos con números inventados están señalados como tales.</li>
-<li>Cada página indica su fecha de publicación y de revisión.</li>
-<li>Las fotografías son de archivos de uso libre, con sus créditos en la página de <a href="/creditos-fotos/">créditos de fotos</a>. Son imágenes ilustrativas: no muestran instalaciones ni clientes de ComparaPaneles.</li>
+<li>Cada artículo parte de una fuente oficial. Primero se localiza la norma o el dato original y después se escribe el texto; si una afirmación no puede comprobarse en una fuente, no se publica.</li>
+<li>Las fuentes se enlazan al final de cada página, para que puedas comprobar por tu cuenta lo que decimos.</li>
+<li>Cuando un dato depende de tu comunidad autónoma, de tu ayuntamiento o de tu comercializadora, lo decimos en lugar de dar una cifra genérica.</li>
+<li>Los ejemplos con números supuestos están señalados como tales, y en la <a href="/calculadora-ahorro-placas-solares/">calculadora</a> todos los supuestos son editables y las fórmulas están explicadas.</li>
+<li>Las fotografías proceden de archivos de uso libre y sus autores figuran en la página de <a href="/creditos-fotos/">créditos de fotos</a>. Son imágenes ilustrativas: no muestran instalaciones ni clientes de ComparaPaneles.</li>
 </ul>
-<h2>Cómo se financia</h2>
-<p>El sitio puede mostrar publicidad de terceros. Los anuncios no influyen en el contenido editorial.</p>
-<h2>Errores y correcciones</h2>
-<p>Si detectas una cifra desactualizada o un error, escríbenos desde la <a href="/contacto/">página de contacto</a> indicando la página y la fuente. Lo revisaremos y corregiremos.</p>
-<p class="src">Esta web ofrece información general y no constituye asesoramiento fiscal, jurídico ni técnico.</p>`,
+<h2 id="fuentes">Qué fuentes oficiales usamos</h2>
+<ul>
+<li><strong>BOE y boletines oficiales autonómicos</strong>: leyes, reales decretos y convocatorias de ayudas, siempre en su texto publicado.</li>
+<li><strong>IDAE</strong> (Instituto para la Diversificación y Ahorro de la Energía): programas de ayudas y documentación técnica sobre autoconsumo.</li>
+<li><strong>PVGIS</strong>, la herramienta de la Comisión Europea, para la producción solar estimada de cada ubicación. En cada artículo indicamos los parámetros usados.</li>
+<li><strong>Agencia Tributaria</strong>: deducciones en el IRPF, plazos y requisitos fiscales, y el IVA de la electricidad.</li>
+</ul>
+<p>Cuando un dato procede de otra fuente pública, como una ordenanza municipal o la referencia del Consejo de Ministros, se enlaza igualmente junto al texto.</p>
+<h2 id="revision">Cada cuánto se revisa</h2>
+<p>Cada página muestra su fecha de publicación y la de su última revisión. Revisamos una página cuando cambia la norma o la fuente en la que se apoya: una nueva convocatoria, un plazo que se cierra, una modificación fiscal o una actualización de los datos de PVGIS. Las páginas sobre ayudas con plazo abierto son las que más cambian y las que vigilamos más de cerca. Las novedades oficiales se resumen, con fecha y enlace al original, en la sección de <a href="/noticias/">noticias</a>.</p>
+<h2 id="financiacion">Cómo se financia</h2>
+<p>El sitio puede mostrar publicidad de terceros. Los anuncios se gestionan de forma automática y no influyen en lo que se publica ni en cómo se presentan los datos.</p>
+<h2 id="errores">Errores y correcciones</h2>
+<p>Si detectas una cifra desactualizada o un error, escríbenos desde la <a href="/contacto/">página de contacto</a> indicando la página y, si puedes, la fuente. Lo revisaremos y, si procede, corregiremos el texto y actualizaremos su fecha de revisión.</p>
+<p class="src">Esta web ofrece información general y no constituye asesoramiento fiscal, jurídico ni técnico. Titular: Eloy Muros Roncero, Madrid. Más datos en el <a href="/aviso-legal/">aviso legal</a>.</p>`,
 });
 pages.push({
   url: '/contacto/', kind: 'plain', title: 'Contacto | ComparaPaneles', desc: 'Cómo contactar con ComparaPaneles para consultas, correcciones o ejercicio de derechos de protección de datos.', h1: 'Contacto',
@@ -275,7 +236,7 @@ const cmpTool = `<section class="cmp-s" id="comparador"><div class="cmp-wrap">
 <div class="fg"><label for="share">Parte de la producción que consumes en casa: <strong id="shareV">40 %</strong></label><input id="share" type="range" min="10" max="90" step="5" value="40"><small>Es un supuesto: depende de tus horarios y de si hay batería.</small></div>
 <div class="fg"><label for="comp">Valor de los excedentes (€/kWh)</label><input id="comp" type="number" min="0" step="0.01" value="0.06" inputmode="decimal"><small>Pon 0 si no tienes compensación.</small></div>
 <div class="fg"><label for="sub">Subvenciones directas (€)</label><input id="sub" type="number" min="0" step="100" value="0" inputmode="decimal"><small>Se restan del precio de cada oferta.</small></div>
-<div class="fg full"><label for="irpf">Deducción del IRPF que te corresponde</label><select id="irpf"><option value="0">Ninguna</option><option value="10">10 % por instalar autoconsumo en 2026</option><option value="20">20 % por instalar autoconsumo en 2026 (vivienda en edificio residencial)</option><option value="40">40 % por eficiencia energética (con certificados)</option></select><small>Requisitos y plazos en la <a href="/deduccion-irpf-placas-solares/">página de la deducción</a>.</small></div>
+<div class="fg full"><label for="irpf">Deducción del IRPF que te corresponde</label><select id="irpf"><option value="0">Ninguna</option><option value="10">10 % por instalar autoconsumo en 2026</option><option value="20">20 % por instalar autoconsumo en 2026 (vivienda en edificio residencial)</option><option value="40">40 % por eficiencia energética (con certificados)</option></select><small>Requisitos y plazos en la <a href="/blog/deduccion-irpf-placas-solares-2026/">página de la deducción</a>.</small></div>
 </div></div>
 <div class="cmp-actions"><button type="button" class="cmp-btn" id="cmpEx">Rellenar con un ejemplo</button><button type="button" class="cmp-btn" id="cmpClr">Borrar las ofertas</button></div>
 <p class="cmp-note">El ejemplo usa cifras inventadas solo para ver cómo funciona la herramienta. No son precios de mercado ni de ninguna empresa.</p>

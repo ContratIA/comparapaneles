@@ -55,23 +55,31 @@ export const card = (a) => `<a class="gc" href="${a.url}"><div class="gc-b"><div
 
 function figure(a) {
   const p = a.photo;
-  const cap = p.cap || 'Imagen ilustrativa.';
   const w = p.w || 1200, h = Math.round(w * 2 / 3);
-  return `<figure class="photo"><img src="/assets/img/blog/${a.slug}-${w}.webp" srcset="/assets/img/blog/${a.slug}-640.webp 640w, /assets/img/blog/${a.slug}-${w}.webp ${w}w" sizes="(max-width:800px) 100vw, 760px" width="${w}" height="${h}" alt="${esc(p.alt)}" fetchpriority="high"><figcaption>${esc(cap)} Foto: <a href="${p.page}" rel="noopener">${esc(p.author)}</a>, vía Pexels. Recortada y redimensionada. <a href="/creditos-fotos/">Créditos</a>.</figcaption></figure>`;
+  return `<figure class="photo"><img src="/assets/img/blog/${a.slug}-${w}.webp" srcset="/assets/img/blog/${a.slug}-640.webp 640w, /assets/img/blog/${a.slug}-${w}.webp ${w}w" sizes="(max-width:800px) 100vw, 760px" width="${w}" height="${h}" alt="${esc(p.alt)}" title="Imagen ilustrativa. Foto: ${esc(p.author)}, vía Pexels" fetchpriority="high"></figure>`;
+}
+
+const credit = (a) => `<p class="src photo-credit">Imagen de cabecera ilustrativa. Foto: <a href="${a.photo.page}" rel="noopener">${esc(a.photo.author)}</a>, vía Pexels, recortada y redimensionada. <a href="/creditos-fotos/">Créditos</a>.</p>`;
+
+// La sección «## Fuentes» del Markdown se muestra en una caja con la fecha de la última revisión
+function withSources(a) {
+  const i = a.html.indexOf('<h2 id="fuentes">');
+  if (i < 0) throw new Error(`Falta la sección Fuentes en ${a.slug}`);
+  return a.html.slice(0, i) + `<aside class="box fuentes" aria-labelledby="fuentes"><p class="rev-d">Última revisión: <time datetime="${a.meta.updated}">${dateEs(a.meta.updated)}</time></p>${a.html.slice(i)}</aside>` + credit(a);
 }
 
 export function articlePage(a) {
   const related = (a.meta.related || '').split(',').map((s) => bySlug[s.trim()]).filter(Boolean);
   const toc = `<nav class="toc" aria-label="Contenido"><strong>En este artículo</strong><ol>${a.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>`;
   const rel = related.length
-    ? `<aside class="related"><h2 id="sigue-leyendo">Sigue leyendo</h2><ul>${related.map((r) => `<li><a href="${r.url}">${esc(r.meta.title)}</a></li>`).join('')}</ul><p><a href="/calculadora-ahorro-placas-solares/">Calculadora de ahorro</a> · <a href="/comparador-presupuestos-placas-solares/">Comparador de presupuestos</a> · <a href="/deduccion-irpf-placas-solares/">Deducción del IRPF</a> · <a href="/blog/">Todos los artículos</a></p></aside>`
+    ? `<aside class="related"><h2 id="sigue-leyendo">Sigue leyendo</h2><ul>${related.map((r) => `<li><a href="${r.url}">${esc(r.meta.title)}</a></li>`).join('')}</ul><p><a href="/calculadora-ahorro-placas-solares/">Calculadora de ahorro</a> · <a href="/comparador-presupuestos-placas-solares/">Comparador de presupuestos</a> · <a href="/blog/deduccion-irpf-placas-solares-2026/">Deducción del IRPF</a> · <a href="/blog/">Todos los artículos</a></p></aside>`
     : '';
   return {
     url: a.url, kind: 'article', crumbs: [['Blog', '/blog/']],
     title: a.meta.seo_title ? `${a.meta.seo_title} | ComparaPaneles` : `${a.meta.title} | ComparaPaneles`, desc: a.meta.description, h1: esc(a.meta.title),
     date: a.meta.date, updated: a.meta.updated, words: a.words,
     image: `/assets/img/blog/${a.slug}-${a.photo.w || 1200}.webp`, faq: a.faq,
-    body: figure(a) + toc + a.html + rel,
+    body: figure(a) + toc + withSources(a) + rel,
   };
 }
 
