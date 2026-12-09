@@ -252,6 +252,29 @@ const cmpBody = `<div class="pbody"><div class="prose">
 <li>Elige la deducción del IRPF que te corresponda y añade las subvenciones directas, si las tienes.</li>
 <li>Mira qué oferta resulta mejor en euros por kWp, en amortización y en balance a 25 años.</li>
 </ol>
+<h2 id="caso-practico">Caso práctico: 600 € menos no significa mejor compra</h2>
+<p>Este ejercicio usa dos presupuestos ficticios del botón «Rellenar con un ejemplo». No son precios reales ni tarifas recomendadas. Las dos ofertas se comparan para el mismo tejado, sin batería, sin subvenciones, con 3.500 kWh de consumo anual, una referencia de 1.500 kWh por kWp, un 40 % de autoconsumo, energía comprada a 0,15 €/kWh y excedentes a 0,06 €/kWh.</p>
+<div class="tablewrap"><table><caption>Dos ofertas ficticias con los mismos supuestos</caption><thead><tr><th scope="col">Dato</th><th scope="col">Oferta A</th><th scope="col">Oferta B</th></tr></thead><tbody>
+<tr><th scope="row">Total con IVA</th><td>4.800 €</td><td>4.200 €</td></tr>
+<tr><th scope="row">Potencia</th><td>3 kWp</td><td>2,5 kWp</td></tr>
+<tr><th scope="row">Coste por kWp</th><td>1.600 €/kWp</td><td>1.680 €/kWp</td></tr>
+<tr><th scope="row">Producción al aplicar la misma referencia</th><td>4.500 kWh/año</td><td>3.750 kWh/año</td></tr>
+<tr><th scope="row">Ahorro estimado del primer año</th><td>432 €</td><td>360 €</td></tr>
+<tr><th scope="row">Si no se compensan excedentes</th><td>270 €</td><td>225 €</td></tr>
+<tr><th scope="row">Legalización incluida en el ejemplo</th><td>Sí</td><td>No</td></tr>
+</tbody></table></div>
+<ol>
+<li><strong>Iguala la base.</strong> Divide 4.800 € entre 3 kWp y 4.200 € entre 2,5 kWp. B cuesta 600 € menos en total, pero cuesta 80 € más por cada kWp. Eso no hace ganadora a A si tu consumo no justifica la potencia extra.</li>
+<li><strong>Separa producción y ahorro.</strong> A produce 4.500 kWh: 1.800 se consumen en casa (270 € evitados) y 2.700 son excedentes (162 € en este modelo). B produce 3.750 kWh: 1.500 para uso propio (225 €) y 2.250 de excedentes (135 €). Si no cobras los excedentes, elimina esas últimas cantidades. La compensación real depende del contrato y de los límites aplicables; no es un ingreso garantizado. Consulta <a href="/blog/autoconsumo-con-excedentes-compensacion-simplificada/">cómo leer la compensación de excedentes</a>.</li>
+<li><strong>Revisa lo que falta.</strong> B declara 1.900 kWh por kWp y año: un 26,7 % por encima de la referencia usada. Pide la simulación con orientación, sombras y pérdidas, y un precio cerrado para la legalización. Si esta añade 600 €, desaparece la diferencia de precio total, pero B sigue teniendo menos potencia.</li>
+</ol>
+<h3>Ficha para pedir una segunda versión del presupuesto</h3>
+<ul>
+<li>«Indícame por separado el precio con IVA de equipos, mano de obra, protecciones, obra adicional y legalización; señala qué no está incluido».</li>
+<li>«Adjunta la producción por meses y los supuestos de orientación, inclinación, sombras y pérdidas. Distingue kWh producidos, consumidos en casa y vertidos».</li>
+<li>«Indica quién tramita la puesta en servicio, qué documento me entregará y quién cubre mano de obra y desplazamientos si falla el inversor».</li>
+</ul>
+<p>Para repetir el caso, <a href="#comparador">vuelve al comparador</a>, pulsa «Rellenar con un ejemplo» y pon 0 en el valor de los excedentes. La tabla de arriba muestra solo las dos ofertas sin batería para compararlas en la misma base.</p>
 <h2 id="que-mide">Qué mide la comparación y qué no</h2>
 <p>Los euros por kWp son una referencia, no un veredicto. Una instalación pequeña sale más cara por kWp que una grande, y una oferta con batería no se puede comparar con otra sin ella. Por eso, cuando mezclas ofertas con y sin batería, la herramienta no marca el menor precio por kWp.</p>
 <p>La amortización y el balance salen de las mismas fórmulas que la <a href="/calculadora-ahorro-placas-solares/#como-se-calcula">calculadora de ahorro</a>, con las cifras que escribes tú. El resultado depende de tu consumo, de cuánta producción aprovechas en casa y del precio de la electricidad, y nadie puede prometerte esas cifras de antemano.</p>
@@ -272,7 +295,7 @@ ${cmpFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('\n')}
 <li><a href="${AEAT_2026}" rel="noopener">Agencia Tributaria: novedades de normativa 2026, Real Decreto-ley 7/2026</a></li></ul>
 </div></div>`;
 pages.push({
-  url: '/comparador-presupuestos-placas-solares/', kind: 'article', wide: true, noMeta: true, scripts: ['compare'], faq: cmpFaq,
+  url: '/comparador-presupuestos-placas-solares/', updated: '2026-12-09', kind: 'article', wide: true, noMeta: true, scripts: ['compare'], faq: cmpFaq,
   title: 'Comparador de placas solares: 3 presupuestos | ComparaPaneles',
   desc: 'Compara hasta 3 presupuestos de placas solares: euros por kWp, ahorro, amortización y garantías con tus datos. Sin precios inventados.',
   h1: 'Comparador de presupuestos de placas solares',
