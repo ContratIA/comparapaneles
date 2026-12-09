@@ -32,7 +32,7 @@ const { articles, articlePage, blogIndex, noticiasPage, creditosPage } = await i
 // 1) Portada y calculadora
 const all = [
   {
-    url: '/', kind: 'home', h1: 'Calcula cuánto ahorrarías con placas solares', faq: homeFaq, home: home(), scripts: ['calc'], preloadImg: heroPreload,
+    url: '/', kind: 'home', updated: '2026-12-09', h1: 'Calcula cuánto ahorrarías con placas solares', faq: homeFaq, home: home(), scripts: ['calc'], preloadImg: heroPreload,
     title: 'Placas solares en España: calculadora, ayudas y guías | ComparaPaneles',
     desc: 'Calcula cuánto ahorras con placas solares, compara presupuestos y consulta las ayudas y la deducción del IRPF de 2026, con fuentes oficiales.',
   },
