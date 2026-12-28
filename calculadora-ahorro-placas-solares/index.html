@@ -60,7 +60,7 @@
 </div>
 <div class="cres" aria-live="polite">
 <h3>Resultado estimado</h3>
-<div class="rh"><div class="rhl">Ahorro del primer año</div><div class="rhv" id="oSave">–</div><div class="rhs">producción consumida + excedentes valorados</div></div>
+<div class="rh"><div class="rhl">Ahorro del primer año</div><div class="rhv" id="oSave">–</div><div class="rhs">autoconsumo + compensación limitada</div></div>
 <div class="rr"><span>Producción anual</span><strong id="oProd">–</strong></div>
 <div class="rr"><span>Autoconsumo</span><strong id="oSelf">–</strong></div>
 <div class="rr"><span>Excedente vertido</span><strong id="oSur">–</strong></div>
@@ -69,12 +69,22 @@
 <div class="rr"><span>Amortización aproximada</span><strong class="sol" id="oPay">–</strong></div>
 <div class="rr"><span>Balance neto a 25 años</span><strong class="sol" id="oGain">–</strong></div>
 <div class="gfw"><div class="gft">Balance acumulado a 25 años</div><div class="gf" id="oChart"></div></div>
-<p class="cn">Resultado orientativo. Los paneles pierden un 0,5 % de producción al año (supuesto fijo). No incluye mantenimiento, cambio de inversor, financiación ni variaciones del precio de la luz.</p>
+<p class="cn">Con compensación simplificada, el ahorro anual mostrado es un máximo orientativo. El límite se aplica factura a factura. <a href="/calculadora-ahorro-placas-solares/#factura">Comprobar una factura</a>. Los paneles pierden un 0,5 % de producción al año (supuesto fijo). No incluye mantenimiento, cambio de inversor, financiación ni variaciones del precio de la luz.</p>
 </div>
 </div>
 
 </div>
 </section><div class="pbody"><div class="prose">
+<section aria-labelledby="factura">
+<h2 id="factura">¿Cuánto te descuentan por los excedentes de esta factura?</h2>
+<p>Busca el importe de la energía comprada a la red antes de impuestos y de restar excedentes. Excluye la potencia y el alquiler del contador. Introduce los datos de un mismo periodo de facturación. Si tienes varios precios horarios, usa el importe total que corresponda a cada concepto.</p>
+<div class="fg"><label for="redEuros">Energía comprada a la red (€)</label><input id="redEuros" type="number" step="0.01" min="0" inputmode="decimal" value="18"></div>
+<div class="fg"><label for="vertidoEuros">Valor de los excedentes antes del límite (€)</label><input id="vertidoEuros" type="number" step="0.01" min="0" inputmode="decimal" value="24"></div>
+<p><strong id="limiteFactura" aria-live="polite"></strong></p>
+<p>Ejemplo de verano. Si compras 120 kWh a 0,15 € y viertes 400 kWh a 0,06 €, compras por 18 € y generas excedentes por 24 €. La compensación simplificada descuenta 18 €. Los otros 6 € no reducen la potencia contratada.</p>
+<p>En otra factura, si compras por 42 € y viertes por 3 €, el descuento es de 3 €. Al sumar ambas facturas te corresponden 21 € de descuento. Si agrupases los datos antes de aplicar el límite, contarías 27 € y sobreestimarías el ahorro en 6 €.</p>
+<p>Repite el cálculo para cada factura y suma los descuentos. El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089#a14">artículo 14 del Real Decreto 244/2019</a> limita el periodo a un mes como máximo. Las baterías virtuales y la venta de energía tienen condiciones distintas. Los datos se calculan en tu navegador.</p>
+</section>
 <h2 id="como-se-calcula">Cómo calculamos</h2>
 <p>La calculadora hace siete operaciones sencillas, siempre en este orden. Puedes repetirlas a mano con los datos de tu factura.</p>
 <h3 id="formula">Fórmula</h3>
@@ -82,7 +92,7 @@
 <li><strong>Producción anual</strong> = potencia (kWp) × producción por kWp.</li>
 <li><strong>Autoconsumo</strong> = producción × porcentaje que consumes en casa, sin superar tu consumo anual.</li>
 <li><strong>Excedente</strong> = producción − autoconsumo.</li>
-<li><strong>Ahorro del primer año</strong> = autoconsumo × precio del kWh + excedente × valor de los excedentes.</li>
+<li><strong>Ahorro del primer año</strong> = autoconsumo × precio del kWh + el menor de dos importes, el valor de los excedentes y el coste de la energía que aún compras a la red.</li>
 <li><strong>Deducción IRPF</strong> (solo si eliges una) = porcentaje × el menor entre (coste − subvenciones) y la base máxima: 5.000 € para el 10 % y el 20 %, 7.500 € para el 40 %.</li>
 <li><strong>Amortización</strong>: años hasta que el ahorro acumulado cubre (coste − subvenciones − deducción). Cada año se produce un 0,5 % menos que el anterior. Es un supuesto habitual: comprueba la garantía de rendimiento del fabricante.</li>
 <li><strong>Balance a 25 años</strong> = ahorro acumulado en 25 años − inversión neta.</li>
@@ -91,7 +101,7 @@
 <ul>
 <li><strong>Producción por kWp</strong>: el valor inicial es un ejemplo. Sustitúyelo por el de tu ciudad (ver la fuente más abajo).</li>
 <li><strong>Autoconsumo</strong>: 40 % por defecto. Sube si consumes mucho de día o tienes batería; baja si la casa está vacía durante las horas de sol.</li>
-<li><strong>Excedentes</strong>: se valoran al precio que fijes, como en la compensación simplificada. La compensación nunca puede superar el coste de la energía de tu factura de ese mes, algo que la calculadora no modela.</li>
+<li><strong>Excedentes</strong>: se valoran al precio que fijes, como en la compensación simplificada. La compensación nunca puede superar el coste de la energía de tu factura de ese mes, por lo que usar totales anuales puede sobreestimar el ahorro.</li>
 <li><strong>Pérdida de rendimiento</strong>: 0,5 % al año. <strong>Horizonte</strong>: 25 años.</li>
 <li><strong>Precios constantes</strong>: el precio del kWh y de los excedentes no cambia durante los 25 años.</li>
 </ul>
@@ -138,8 +148,8 @@
 </div>
 <p class="fbot">© 2026 ComparaPaneles. La información es orientativa y no sustituye el asesoramiento fiscal, jurídico o técnico profesional. Última revisión de datos: 5 de diciembre de 2026.</p>
 </div></footer>
-<script src="/assets/app.2007af08.js" defer></script>
-<script src="/assets/calc.81dd5563.js" defer></script>
+<script src="/assets/app.20261228.js" defer></script>
+<script src="/assets/calc.20261228.js" defer></script>
 <script>document.querySelectorAll(".adsbygoogle").forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})</script>
 </body>
 </html>
